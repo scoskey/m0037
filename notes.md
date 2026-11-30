@@ -1062,13 +1062,13 @@ This example suggests we should confine ourselves to looking at two different mo
 
 **Definition** Let $T$ be a theory and let $\kappa$ be an infinite cardinal. Then $T$ is called *$\kappa$-categorical* if all models of $T$ of cardinality $\kappa$ are isomorphic to one another.
 
-Most complete theories $T$ will not be $\kappa$-categorical for most $\kappa$. For example, we have seen the natural numbers and the "nonstandard" natural numbers are two models of the theory of natural numbers with very different properties.
+Most complete theories $T$ will not be $\kappa$-categorical for most $\kappa$. For example, we have seen the natural numbers and the "nonstandard" natural numbers are two models of the theory of natural numbers with very different structural properties.
 
 But some theories are categorical in one cardinality or another. The following is the most famous example of a categorical theory. The theory of *dense linear orders without endpoints* consists of the theory of linear orders plus the axioms: $(\forall x)(\forall y)(\exists z)x<y\rightarrow x<z<y$, and $(\forall x)(\exists y)(\exists z)y<x<z$. Thus the rational order $(\mathbb Q;<)$ is an example of a dense linear order without endpoints.
 
 **Proposition** The theory $T$ of dense linear orders without endpoints is $\aleph_0$-categorical.
 
-*Proof sketch*: Let $\mathcal A,\mathcal B$ be two countable models $T$. Let $a_n$ enumerate $A$ and let $b_n$ enumerate $B$. We can recursively construct an isomorphism using the "back-and-forth" method. Initially let $\phi(a_0)=b_0$. Next assume $\phi$ has been defined on $a_0,\ldots,a_n$ and $\phi^{-1}$ has been defined on $b_0,\ldots,b_n$. We then define $\phi$ on $a_{n+1}$ and $\phi^{-1}$ on $b_{n+1}$ by mapping them to the interval required to preserve the order relations. $\blacksquare$
+*Proof sketch*: Let $\mathcal A,\mathcal B$ be countable models $T$. Let $a_n$ enumerate $A$ and let $b_n$ enumerate $B$. We can recursively construct an isomorphism using the "back-and-forth" method. Initially let $\phi(a_0)=b_0$. Next assume $\phi$ has been defined on $a_0,\ldots,a_n$ and $\phi^{-1}$ has been defined on $b_0,\ldots,b_n$. We then define $\phi(a_{n+1})$ by choosing an element of an appropriate interval. For example, if $a_{n+1}$ is between $a_3$ and $a_5$, then we should choose $\phi(a_{n+1})$ between $\phi(a_3)$ and $\phi(a_5)$. Similarly we define $\phi^{-1}(b_{n+1})$ by choosing an element of an appropriate interval. This process ends with an order preserving bijection $\phi$. $\blacksquare$
 
 Note that the theory of dense linear orders without endpoints is not $\kappa$-categorical for $\kappa=2^{\aleph_0}$. For example $\mathbb R$ and $\mathbb R\setminus\set{0}$ are dense linear orders without endpoints that are not isomorphic to one another.
 
@@ -1080,15 +1080,15 @@ Next we describe an example of a theory that is $\kappa$-categorical for some un
 
 The following result shows the connection between categorical and complete theories.
 
-**Thoerem** (Vaught test) Let $T$ be a consistent theory in a finite language with no finite models. If $T$ is $\kappa$-categorical for some $\kappa$, then $T$ is complete.
+**Thoerem** (Vaught test) Let $\mathcal L$ be a finite signature, and let $T$ be a consistent theory with no finite models. If $T$ is $\kappa$-categorical for some $\kappa$, then $T$ is complete.
 
 *Proof*: Suppose that $T$ is $\kappa$-categorical but not complete. Then there is a sentence $\sigma$ such that both $T\cup\lbrace\sigma\rbrace$ and $T\cup\lbrace\neg\sigma\rbrace$ are consistent. By the Lowenheim–Skolem theorem, there are models $\mathcal A,\mathcal B$ of $T\cup\lbrace\sigma\rbrace,T\cup\lbrace\neg\sigma\rbrace$ respectively, of cardinality $\kappa$. This contradicts that $T$ is $\kappa$-categorical. $\blacksquare$
 
 **Corollary** The theory of dense linear orders without endpoints is complete. In particular, $(\mathbb Q,<)$ and $(\mathbb R,<)$ are elementarily equivalent.
 
-**Corollary** The theory of $\mathbb Q$-vector spaces is complete. In particular, the abelian groups $(\mathbb Q,+)$ and $(\mathbb R,+)$ are elementarily equivalent.
+**Corollary** The theory of vector spaces over $\mathbb Q$ is complete. In particular, the abelian groups $(\mathbb Q,+)$ and $(\mathbb R,+)$ are elementarily equivalent.
 
-A famous theorem of Morley states that a theory $T$ is $\kappa$-categorical for some $\kappa\geq\aleph_1$ if and only if $T$ is $\aleph_1$-categorical. This means that there are just two types of categoricity, countable and uncountable.
+A famous result called Morley's theorem states that a theory $T$ is $\kappa$-categorical for some $\kappa\geq\aleph_1$ if and only if $T$ is $\aleph_1$-categorical. This means that there are just two types of categoricity, countable and uncountable.
 
 ## Part III: Computability theory and incompleteness
 
@@ -1098,25 +1098,25 @@ In Part II we said that most theories $T$ are incomplete, like the theory of lin
 
 On the other hand, when a theory is foundational, it may be desirable for it to be complete. Some important theories in mathematics that are complete include the laws of addition of natural numbers, the theory of "real closed" fields (like $\mathbb R$), and the theory of algebraically closed fields of characteristic zero (like $\mathbb C$). (We won't prove these results here).
 
-But the most general foundational theories, such as the theory of arithmetic and the theory of sets, turn out to be incomplete. In this part we give a brief introduction to Godel's Incompleteness Theorem, which is a very general result that explains why this must be the case.
+But the most powerful foundational theories like Peano arithmetic and ZFC both turn out to be incomplete. In this part we give a brief introduction to Godel's Incompleteness Theorem, which is a very general result that explains why this must be the case.
 
 ### 8. Definability, absoluteness, and decidability
 
-Before we can state the incompleteness theorem, we need to introduce the notions of definability and decidability.
+Before we can discuss the incompleteness theorem, we need to introduce the notions of definability and decidability.
 
 Beginning with definability, we first recall the following definition.
 
 **Definition** Let $\mathcal A$ be a structure.
 
-* An $n$-ary relation $R\subset A^n$ is *definable* if there is a formula $\phi(x_1,\ldots,x_n)$ such that $(a_1,\ldots,a_n)\in R\iff\mathcal A\models\phi[x_i\mapsto a_i]$.
-* An $n$-ary function $f\colon A^n\to A$ is *definable* there is a formula $\phi(x_1,\ldots,x_n,y)$ such that $f(a_1,\ldots,a_n)=b\iff\mathcal A\models\phi[x_i\mapsto a_i,y\mapsto b]$.
-* An element $a\in A$ is *definable* if there is a formula $\phi(x)$ such that $b=a\iff A\models\phi[x\mapsto a]$.
+* An $n$-ary relation $R\subset A^n$ is *definable* if there is a formula $\phi(x_1,\ldots,x_n)$ such that $(a_1,\ldots,a_n)\in R\iff\mathcal A\models\phi(a_i)$.
+* An $n$-ary function $f\colon A^n\to A$ is *definable* there is a formula $\phi(x_1,\ldots,x_n,y)$ such that $f(a_1,\ldots,a_n)=b\iff\mathcal A\models\phi(a_i,b)$.
+* An element $a\in A$ is *definable* if there is a formula $\phi(x)$ such that $b=a\iff A\models\phi(b)$.
 
 **Example** Let $\mathcal A=(\mathbb N;+)$. Then $0$ is definable using the formula $x+x=x$, and $<$ is definable using the formula $(\exists z)x+z=y$. We invite the reader to show that $1$ is definable and in fact every element of $\mathbb N$ is definable. (It's also worth thinking about the harder question: is $\times$ definable?)
 
 **Definition** Let $T$ be an $\mathcal L$-theory, and $\phi$ a formula with free variables $x_1,\ldots,x_n$. Let $\mathcal L'=\mathcal L\cup\lbrace R\rbrace$, where $R$ is a new relation symbol. The *expansion by definitions* of $T$ with $\phi$ is the $\mathcal L'$-theory $T'=T\cup\set{\phi(x_1,\ldots,x_n)\iff R(x_1,\ldots,x_n)}$.
 
-It is not difficult to show using surgery on deductions that if $T'$ is an expansion by definitions of $T$, then $T,T'$ prove exactly the same $\mathcal L$-sentences. Moreover if $\phi'$ is any $\mathcal L'$-formula then $T'$ proves that $\phi'$ equivalent to an $\mathcal L$-formula $\phi$. Finally, if $\mathcal A$ is any model of $T$ then $\mathcal A$ can be made into a model of $T'$ by interpreting the symbols of $\mathcal L'$ according to their definitions.
+It is not difficult to show using a kind of surgery on deductions that if $T'$ is an expansion by definitions of $T$, then $T,T'$ prove exactly the same $\mathcal L$-sentences. Moreover if $\phi'$ is any $\mathcal L'$-formula then $T'$ proves that $\phi'$ equivalent to an $\mathcal L$-formula $\phi$. Finally, if $\mathcal A$ is any model of $T$ then $\mathcal A$ can be made into a model of $T'$ by interpreting the symbols of $\mathcal L'$ according to their definitions.
 
 **Example** Continuing the example above, the structure $(\mathbb N;+,<,0,1)$ is an expansion of the structure $(\mathbb N;+)$ using the definitions provided. In this sense it contains no more information than $(\mathbb N;+)$.
 
@@ -1124,19 +1124,17 @@ In the rest of this section we study definability in models of set theory. That 
 
 **Definition** Let $A$ be any set. Then $A$ gives rise to a *set model* $(A;\epsilon)$ with domain $A$ and binary relation $\epsilon$.
 
-When we work with set models, we skip the structure notation $\mathcal A=(A;\epsilon)$ and simply write $A$. Of course most set models will not satisfy all of ZFC, but some sub-theory of ZFC. As Extensionality is perhaps the most important axiom of ZFC, we would like our set models to satisfy Extensionality.
+When we work with set models, we skip the structure notation $\mathcal A=(A;\epsilon)$ and simply write $A$. Of course most set models will not satisfy all of ZFC, but some sub-theory of ZFC.
 
-**Definition** A set $A$ is said to be *transitive* if whenever $x\in y\in A$ we have $x\in A$.
-
-We invite the reader to verify that if $A$ is a transitive set, then $A$ satisfies Extensionality. Note that the term "transitive" is used a little bit differently for sets than for linear orders.
+As Extensionality is perhaps the most important axiom of ZFC, we would like our set models to satisfy Extensionality. We invite the reader to check that $A$ satisfies Extensionality if and only if it is a transitive set. (Recall that $A$ is a *transitive set* if whenever $x\in y\in A$ we have $x\in A$.)
 
 Other axioms of ZFC are still far from guaranteed. For instance the transitive set $\omega$ doesn't satisfy Pairing, because for instance the pair $\lbrace1,2\rbrace$ isn't in $\omega$.
 
-One of the most useful set models is HF, the set of hereditarily finite sets. (In references, this may also be denoted as $V_\omega$ or $\mathcal R_\omega$.) It is an exercise to check that HF satisfies all axioms of ZFC, except Infinity. Similarly the set model HC consisting of the hereditarily countable sets satisfies all of ZFC except Power Set.
+One of the most useful set models is HF, the set of hereditarily finite sets. (In references, this may also be denoted as $V_\omega$ or $\mathcal R_\omega$.) It is an exercise to check that HF satisfies all the axioms of ZFC except Infinity. Similarly the set model HC consisting of the hereditarily countable sets satisfies all the zxioms of ZFC except Power Set.
 
 When $A,B$ are set models and $A\subset B$, both models believe they are talking about some of the same objects (they share the elements of $A$ in common), but they may disagree about properties of these objects. For example consider $\mathbb N$ and HF. We have $\mathbb N\subset HF$. Both these set models agree on which object is the empty set, but they disagree on whether $\epsilon$ is a linear order or not. An even worse example is $\set{3,4,5,\ldots}$, which disagrees with $\mathbb N$ and HF about which object is the empty set!
 
-**Definition** Let $A,B$ be sets such that $A\subset B$. A formula $\phi(x_1,\ldots,x_n)$ is *absolute* between $A$ and $B$ if for all substitution functions $s\colon\lbrace x_1,x_2,\ldots\rbrace\to A$ we have $A\models\phi[s]\iff B\models\phi[s]$.
+**Definition** Let $A,B$ be sets such that $A\subset B$. A formula $\phi(x_1,\ldots,x_n)$ is *absolute* between $A$ and $B$ if for all $(a_1,\ldots,a_n)\in A^n$ we have $A\models\phi(a_1,\ldots,a_n)\iff B\models\phi(a_1,\ldots,a_n)$.
 
 Which formulas are absolute between which set models? This is a complicated question in general, but there is a large class of formulas that is absolute between any two set models which are transitive.
 
@@ -1146,7 +1144,7 @@ The notation $\exists y\in z$ and $\forall y\in z$ aren't technically part of ou
 
 **Example** The statement that $x$ is an ordered pair may be expressed as a $\Delta_0$-formula. One needs to say something like $(\exists a)(\exists b) x=(a,b)$, but these quantifiers are not bounded. In fact $a,b$ are found somewhere inside the structure of $x$: $(\exists y\in x)(\exists z\in x)(\exists a\in z)(\exists b\in z)x=\lbrace y,z\rbrace\wedge y=\lbrace a\rbrace\wedge z=\lbrace a,b\rbrace$.
 
-On the other hand, the proposition that $x$ is a power set of another set cannot (apparently) be expressed as a $\Delta_0$-formula. Here one wishes to let $\phi(x)$ say $(\exists y)(\forall z)(z\in y\leftrightarrow z\subset x)$ but these quantifiers are unbounded and in fact cannot be completely eliminated.
+On the other hand, the proposition that $x$ is a power set of another set cannot (apparently) be expressed as a $\Delta_0$-formula. Here one wishes to let $\phi(x)$ say $(\exists y)(\forall z)(z\in y\leftrightarrow z\subset x)$ but these quantifiers are unbounded and in fact cannot be replaced by bounded quantifiers.
 
 **Theorem** If $A,B$ are transitive sets and $A\subset B$, then for any $\Delta_0$-formula $\phi$ we have that $\phi$ is absolute between $A$ and $B$.
 
@@ -1154,24 +1152,24 @@ On the other hand, the proposition that $x$ is a power set of another set cannot
 
 If $\phi$ is $\neg\alpha$ then the inductive hypothesis for $\alpha$ clearly gives the corresponding statement for $\phi$. A similar argument holds for the binary connectives.
 
-If $\phi$ is $(\exists y\in z)\alpha$ and the statement is true of $\alpha$ then we have:
+If $\phi$ is $(\exists x\in y)\alpha(x,y)$ and the statement is true of $\alpha$ then we have:
 
 $$\begin{aligned}
-A\models (\exists y\in z)\alpha[s]
-  &\iff A\models (\exists y)y\in z\wedge\alpha[s]\\
-  &\iff \exists a\in A\ A\models y\in z\wedge\alpha[s,y\mapsto a]\\
-  &\iff \exists a\in B\ B\models y\in z\wedge\alpha[s,y\mapsto a]\\
-  &\iff B\models (\exists y)y\in z\wedge\alpha[s]\\
-  &\iff B\models (\exists y\in z)\alpha[s]
+A\models (\exists x\in a)\ \alpha(x,a)
+  &\iff A\models (\exists x)\ x\in a\wedge\alpha(x,a)\\
+  &\iff (\exists a'\in A)\ A\models a'\in a\wedge\alpha(a',a)\\
+  &\iff (\exists a'\in B)\ B\models a'\in a\wedge\alpha(a',a)\\
+  &\iff B\models (\exists x)\ x\in a\wedge\alpha(x,a)\\
+  &\iff B\models (\exists x\in a)\ \alpha(x,a)
 \end{aligned}$$
 
-Here in the backwards direction we are using transitivity to say that if $a\in B$ and $a$ is required to be in $s(z)\in A$, then $a\in A$. $\blacksquare$
+Here in the backwards direction we are using transitivity to say that if $a'\in B$ and we require $a'\in a\in A$, then $a'\in A$. $\blacksquare$
 
 #### Decidability
 
 Let us now work with the set model HF. Informally, we say that $A$ is *decidable* if there is a procedure that decides for any given $a\in HF$ whether $x\in A$ or $x\notin A$. In other words, there should be an algorithm or computer program which takes input $x$ and halts and outputs Yes if $x\in A$ and halts and outputs No if $x\notin A$.
 
-For example, if $\phi$ is a $\Delta_0$-formula, let $A=\set{a\in HF:A\models\phi[x\mapsto a]}$ be the set corresponding $\Delta_0$-definable subset. Then $A$ is very simple in the sense that there is a natural decision procedure to decide whether or not $x\in A$. One simply steps through the formula testing its conditions, and each time one encounters a bounded quantifier, one must initiate a finite search. Note that this wouldn't work for unbounded quantifiers, because a naive infinite search will never terminate.
+For example, if $\phi(x)$ is a $\Delta_0$-formula, let $A=\set{a\in HF:A\models\phi(a)}$ be the set corresponding $\Delta_0$-definable subset. Then $A$ is very simple in the sense that there is a natural decision procedure to decide whether or not $a\in A$. One simply steps through the formula testing its conditions, and each time one encounters a bounded quantifier, one must initiate a finite search. Note that this wouldn't work for unbounded quantifiers, because a naive infinite search will never terminate.
 
 On the other hand, there are sets that are intuitively decidable but not $\Delta_0$-definable. For example, let $A$ be the set of even natural numbers. Then there is cleary a decision procedure for $A$: given $a$ first check whether $a\in\mathbb N$ (that is, $a$ is totally ordered by $\in$ and a transitive set). Then mark off elements in pairs until you have $0$ or $1$ elements left over. But $A$ is not $\Delta_0$-definable. To show this, note that if it were, then since $\mathbb N\subset HF$ is transitive, $A$ would be definable in $\mathbb N$ using only $\in$.
 
