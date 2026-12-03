@@ -1108,9 +1108,10 @@ Beginning with definability, we first recall the following definition.
 
 **Definition** Let $\mathcal A$ be a structure.
 
-* An $n$-ary relation $R\subset A^n$ is *definable* if there is a formula $\phi(x_1,\ldots,x_n)$ such that $(a_1,\ldots,a_n)\in R\iff\mathcal A\models\phi(a_i)$.
-* An $n$-ary function $f\colon A^n\to A$ is *definable* there is a formula $\phi(x_1,\ldots,x_n,y)$ such that $f(a_1,\ldots,a_n)=b\iff\mathcal A\models\phi(a_i,b)$.
-* An element $a\in A$ is *definable* if there is a formula $\phi(x)$ such that $b=a\iff A\models\phi(b)$.
+* A subset $B\subset A$ is *definable* if there is a formula $\phi(x)$ such that $b\in B\iff\mathcal A\models\phi(b)$.
+* An $n$-ary relation $R\subset A^n$ is *definable* if there is a formula $\phi(x_1,\ldots,x_n)$ such that $(a_1,\ldots,a_n)\in R\iff\mathcal A\models\phi(a_1,\ldots,a_n)$.
+* An $n$-ary function $f\colon A^n\to A$ is *definable* there is a formula $\phi(x_1,\ldots,x_n,y)$ such that $f(a_1,\ldots,a_n)=b\iff\mathcal A\models\phi(a_1,\ldots,a_n,b)$.
+* An element $a\in A$ is *definable* if $\{a\}$ is definable.
 
 **Example** Let $\mathcal A=(\mathbb N;+)$. Then $0$ is definable using the formula $x+x=x$, and $<$ is definable using the formula $(\exists z)x+z=y$. We invite the reader to show that $1$ is definable and in fact every element of $\mathbb N$ is definable. (It's also worth thinking about the harder question: is $\times$ definable?)
 
@@ -1130,7 +1131,7 @@ As Extensionality is perhaps the most important axiom of ZFC, we would like our 
 
 Other axioms of ZFC are still far from guaranteed. For instance the transitive set $\omega$ doesn't satisfy Pairing, because for instance the pair $\lbrace1,2\rbrace$ isn't in $\omega$.
 
-One of the most useful set models is HF, the set of hereditarily finite sets. (In references, this may also be denoted as $V_\omega$ or $\mathcal R_\omega$.) It is an exercise to check that HF satisfies all the axioms of ZFC except Infinity. Similarly the set model HC consisting of the hereditarily countable sets satisfies all the zxioms of ZFC except Power Set.
+One of the most useful set models is HF, the set of hereditarily finite sets. (In references, this may also be denoted as $V_\omega$ or $\mathcal R_\omega$.) It is an exercise to check that HF satisfies all the axioms of ZFC except Infinity. Similarly the set model HC consisting of the hereditarily countable sets satisfies all the axioms of ZFC except Power Set.
 
 When $A,B$ are set models and $A\subset B$, both models believe they are talking about some of the same objects (they share the elements of $A$ in common), but they may disagree about properties of these objects. For example consider $\mathbb N$ and HF. We have $\mathbb N\subset HF$. Both these set models agree on which object is the empty set, but they disagree on whether $\epsilon$ is a linear order or not. An even worse example is $\set{3,4,5,\ldots}$, which disagrees with $\mathbb N$ and HF about which object is the empty set!
 
