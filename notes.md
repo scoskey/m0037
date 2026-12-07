@@ -1186,7 +1186,7 @@ We remark that it is also permitted to use several quantifiers of the same type,
 
 In fact there is a whole hierarchy of $\Sigma_n$, $\Pi_n$, and $\Delta_n$ definability called the arithmetical hierarchy, but we don't need to pursue this any further.
 
-**Example** Let $E$ be the set of even natural numbers. Then $E$ is a $\Delta_1$-definable subset of HF. To see this, first we have already said that the property of being a natural number is $\Delta_0$-definable in HF. Then $E$ is $\Sigma_1$-definable since $n\in E$ iff there exists an equivalence relation on $n$ such that every class has cardinality $2$. Furthermore the set of odd natural numbers $O$ is $\Sigma_1$-definable using a similar technique. It follows using complements that $E$ is $\Pi_1$-definable, and therefore $\Delta_1$-definable.
+**Example** Let $E$ be the set of even natural numbers. Then $E$ is a $\Delta_1$-definable subset of HF. To see this, first we have already said that the property of being a natural number is $\Delta_0$-definable in HF. Then $E$ is $\Sigma_1$-definable since $n\in E$ iff there exists an equivalence relation on $n$ such that every class has cardinality $2$. Furthermore the set of odd natural numbers $\mathbb N\setminus E$ is $\Sigma_1$-definable using a similar technique. It follows using complements that $E$ is $\Pi_1$-definable, and therefore $\Delta_1$-definable.
 
 Like the $\Delta_0$-formulas, the $\Delta_1$-definable formulas enjoy a degree of absoluteness.
 
@@ -1242,23 +1242,21 @@ Conversely, suppose there is a procedure for evaluating $f(a)$. Then $f$ is $\Si
 
 We invite the reader to check that the converse is true, that is, if some characteristic function $\chi_A$ is computable then $A$ is decidable.
 
-**Example** Let $f$ be the cardinality function $f(x)=\vert x\vert$. Then $f$ is computable. Indeed, $f$ is $\Sigma_1$-definable because $\vert a\vert=n$ iff $n\in\omega$ and there exists a bijection between $a$ and $n$. We invite to the reader to check that these statements can be formalised in a $\Sigma_1$ fashion. Since $f$ is a function, it is automatically $\Pi_1$-definable, and thus $\Delta_1$-definable.
+**Example** Let $f$ be the cardinality function $f(x)=\vert x\vert$. Then $f$ is computable. Indeed, $f$ is $\Sigma_1$-definable because $\vert a\vert=n$ iff $n\in\omega$ and there exists a bijection between $a$ and $n$. We invite to the reader to check that these statements can be formalised in a $\Sigma_1$ fashion. Since $f$ is a function, it is automatically computable by the previous proposition.
 
-More substantial examples of computable functions are usually defined by recursion. For instance, we have seen how $+$ can be defined by iteratively adding $1$, and $\times$ can be defined by iteratively adding. The classical recursion theorem is a consequence of ZFC which states that these functions exist. The recursion theorem in computability theory says that if the recursive definition is computable, then the result is computable too.
+More substantial examples of computable functions are usually defined by recursion. For instance, we have seen how $+$ can be defined by iteratively adding $1$, and $\times$ can be defined by iteratively adding. The set theory recursion theorem simply states that these functions exist. The computable recursion theorem states that if the recursive definition is computable, then the result is computable too.
 
-There are many different ways to state the recursion theorem. Here we present only the simplest version in detail.
+**Theorem** (The basic computable recursion theorem) If $G\colon\mathbb N^{<\omega}\to\mathbb N$ is computable, then there exists a computable function $F\colon\mathbb N\to\mathbb N$ such that $F(n)=G(F\restriction n)$.
 
-**Theorem** If $G\colon\mathbb N^{<\omega}\to\mathbb N$ is computable, then there exists a computable function $F\colon\mathbb N\to\mathbb N$ such that $F(n)=G(F\restriction n)$.
+*Proof idea*: For the set theory recursion theorem, we prove $F$ exists using the Separation axiom: $F$ is the set of pairs $(n,m)$ such that there exists a natural number $N$ and a function $f$ with domain $N$ such that $f(i)=G(f\restriction i)$ for all $i<N$ and $f(n)=m$. One checks that this defines a function whose domain is all of $\mathbb N$. Moreover $F$ is unique.
 
-*Proof idea*: In the classical recursion theorem, we prove $F$ exists using the Separation axiom: $F$ is the set of pairs $(n,m)$ such that there exists a natural number $N$ and a function $f$ with domain $N$ such that $f(i)=G(f\restriction i)$ for all $i<N$ and $f(n)=m$. One checks that this defines a function whose domain is all of $\mathbb N$. Moreover $F$ is unique.
+For the present proof, we need only observe that the definition of $F$ from the previous paragraph is in fact a $\Sigma_1$ definition. Then, since any $\Sigma_1$ function is $\Delta_1$, we conclude that $F$ is computable. $\blacksquare$
 
-Now we observe that the definition given above is in fact a $\Sigma_1$ definition. Since any $\Sigma_1$ function is $\Delta_1$, we conclude that $F$ is computable. $\blacksquare$
+Similarly, there is a recursion theroem for functions of two variables. That is, we can show a function $F(m,n)$ is computable by defining it in terms of its earlier values $F(i,j)$ where $i\leq m$, $j\leq n$, and $(i,j)\neq(m,n)$. In particular it's possible to show the functions $+$ and $\times$ are computable.
 
-In order to define $+$ and $\times$, one would actually need an analogous result for defining $F(m,n)$ in terms of its earlier values $F(i,n)$, $i<m$ and $F(m,j)$, $j<n$. The details are not fundamentally more difficult.
+There is also a recursion theorem along $\in$. Here we can show a function $F:HF\to HF$ is computable by defining $F(x)$ in terms of $F(y)$ for $y\in x$. For example the *rank function* on HF definde by $\mathrm{rk}(x)=\max_{y\in x}\mathrm{rk}(y)+1$ is a computable function.
 
-There is also a version of the recursion theorem along $\in$, which allows one to construct functions on HF by defining $F(x)$ in terms of $F(y)$ for all $y\in x$. Thus for example the *rank function* on HF is defined using the recursion $\mathrm{rk}(x)=\max_{y\in x}\mathrm{rk}(y)+1$.
-
-Lastly, there is also a version of the recursion theorem along well-formed formulas. Here we regard well-formed formulas as elements of HF. To do this we can fix numerical codes for every logical symbol and for any finite signature $\mathcal L$. We code an expression by an ordered tuple of codes for symbols.
+Lastly, there is a version of the recursion theorem along well-formed formulas. Here we regard well-formed formulas as elements of HF. To do this we can fix numerical codes for every logical symbol and for any finite signature $\mathcal L$. We code an expression by an ordered tuple of codes for symbols.
 
 Let $W\subset HF$ consisting of just the codes for the well-formed formulas. Then $W$ is decidable using a version of the recursion theorem.
 
