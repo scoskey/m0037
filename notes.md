@@ -1260,7 +1260,7 @@ Lastly, there is a version of the recursion theorem along well-formed formulas. 
 
 Let $W\subset HF$ consisting of just the codes for the well-formed formulas. Then $W$ is decidable using a version of the recursion theorem.
 
-Next let $S$ (for "satisfaction") consist al all ordered pairs $(p,s)$ where $p$ is a code for a $\Delta_0$-formula $\phi$, $s$ is a substitution of the free variables of $\phi$, and $HF\models\phi[s]$. Then $S$ is once again decidable using a version of the recursion theorem. Here we are constructing a function $F$ from such pairs $(p,s)$ to $\lbrace T,F\rbrace$ (coded as $\lbrace1,0\rbrace$) in terms of the sub-formulas of $p$ by formalising the definition of $\models$.
+Next let $S$ (for "satisfaction") consist al all ordered pairs $(p,a)$ where $p$ is a code for a $\Delta_0$-formula $\phi(x)$, $a\in HF$, and $HF\models\phi(a)$. Then $S$ is once again decidable using a version of the recursion theorem. Here we are constructing a function $F$ from pairs $(p,a)$ to $\lbrace T,F\rbrace$ (coded as $\lbrace1,0\rbrace$) in terms of the sub-formulas of $p$ by formalising the definition of $\models$.
 
 #### Undecidable sets
 
@@ -1272,7 +1272,7 @@ This of course justifies giving different names to $\Delta_1$ and $\Sigma_1$ in 
 
 **Lemma** There exists a $\Sigma_1$-definable set $U\subset HF\times HF$ such that for every $\Sigma_1$-definable set $A\subset HF$ there exists $r\in HF$ such that $A=\set{a:(r,a)\in U}$.
 
-*Proof of Lemma*: Let $V$ be the set of all triples $(p,a,b)$ such that $p$ is a code for a $\Delta_0$-formula $\phi$ and $HF\models\phi(a,b)$. Then we have argued using recursion that $V$ is $\Delta_1$-definable. Next let $U$ be the set of all pairs $(p,a)$ such that $(\exists b)(p,a,b)\in V$. Then $U$ is clearly $\Sigma_1$-definable.
+*Proof of Lemma*: Let $V$ be the set of all triples $(p,a,b)$ such that $p$ is a code for a $\Delta_0$-formula $\phi(x,y)$ and $HF\models\phi(a,b)$. Then $V$ is $\Delta_1$-definable by the recursion argument from the previous section. Next let $U$ be the set of all pairs $(p,a)$ such that $(\exists b)(p,a,b)\in V$. Then $U$ is clearly $\Sigma_1$-definable.
 
 Now if $A$ is any $\Sigma_1$-definable set, then $A$ is definable by some formula $\exists y\phi(x,y)$ where $\phi$ is a $\Delta_0$-formula. Letting $p$ be a code for $\phi$, we have that $A$ is precisely equal to $\set{a:(p,a)\in U}$, as desired. $\blacksquare$
 
@@ -1286,13 +1286,13 @@ Letting $A=HF\setminus D$, we have that $A$ is $\Sigma_1$-definable and not $\Pi
 
 While a universal set is usually the first place one would look for an example of an undecidable set, it is not very natural in the sense that it would not arise in practice. We next conclude this section with one of the most famous and naturally occuring examples of an undecidable set.
 
-In the following result, fix any model of computation you prefer, and fix some way of coding procedures in that model as elements of HF. For example if you like python programs, you can code the python commands and symbols as natural numbers, and code a python program as a tuple of natural numbers. For this discussion assume the input is not used (or is the empty set). Then some python programs halt, and others run on forever. We let $H\subset HF$ consist of the set of codes for python programs that halt.
+In the following result, fix any model of computation you prefer, and fix some way of coding procedures in that model as elements of HF. For example if you like python programs, you can code the python tokens (if, for, etc) and other symbols (x, y, etc) as natural numbers, and code a python program as a tuple of natural numbers. For this discussion assume the program has no input or output, it simply runs until it reaches a halt command. Then some python programs reach a halt command, and others never reach a halt command and end up running forever. We let $H\subset HF$ consist of the set of codes for python programs that halt.
 
 **Theorem** The set $H$ of codes for halting programs is undecidable.
 
-*Proof*: Let $A$ be a $\Sigma_1$-definable set which is not $\Delta_1$-definable. Let $\alpha$ be a $\Delta_0$-formula such that $a\in A$ iff $\exists y\phi(a,y)$. For each $a$ let $h_a$ be a code for the program which searches through all possible $b\in HF$ until it finds one such that $HF\models\phi(a,b)$. Then the function $a\mapsto h_a$ is computable, since we can write general such program $h_x$, and given any $a$, subsitute $a$ for $x$ in the program code. Now we have $a\in A$ iff $h_a\in H$. Thus if $H$ were $\Delta_1$ then so would $A$ be $\Delta_1$, a contradicton. $\blacksquare$
+*Proof*: Let $A\subset HF$ be a set which is $\Sigma_1$-definable but not $\Delta_1$-definable. Let $\phi$ be a $\Delta_0$-formula such that $a\in A$ iff $\exists y\phi(a,y)$. For each $a$ let $h_a$ be a code for the program which searches through all possible $b\in HF$ until it finds one such that $HF\models\phi(a,b)$. Then the function $a\mapsto h_a$ is computable, since we can write general such program $h_z$, and given any $a$, subsitute $a$ for $z$ in the program code. Now we have $a\in A$ iff $h_a\in H$. Thus if $H$ were $\Delta_1$ then so would $A$ be $\Delta_1$, a contradicton. $\blacksquare$
 
-In this proof, we defined a function $r\colon HF\to HF$ with the property that $a\in A\iff r(a)\in H$. Such a funcion is called a *reduction* from $A$ to $H$. When there exists a computable reduction from $A$ to $B$ we sometimes write $A\leq B$ because it says in some sense that the complexity of $B$ is no simpler than that of $A$. In general, if one wishes to prove that a given set $B$ is undecidable, the most common technique is to find a computable reduction function from some known undecidable set $A$ to $B$.
+In this proof, we defined a function $r\colon HF\to HF$ with the property that $a\in A\iff r(a)\in H$. Such a funcion is called a *reduction* from $A$ to $H$. When there exists a computable reduction from $A$ to $B$ we sometimes write $A\leq B$ because it says in some sense that the complexity of $A$ is bounded above by the complexity of $B$. In general, if one wishes to prove that a given set $B$ is undecidable, the most common technique is to find a computable reduction function from some known undecidable set $A$ to $B$.
 
 ### 10. Decidability in logic and incompleteness
 
