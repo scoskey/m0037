@@ -81,7 +81,7 @@ The expression $(P\wedge Q)\vee R$ mentioned above technically **is not** a well
 
 In fact, the brackets could be completely eliminated by introducing an order of operations. For example, many authors declare that $\wedge$ should be applied before $\vee$. Thus the expression $P\wedge Q\vee R$ could be uniquely interpreted as $((P\wedge Q)\vee R)$. In these notes we will not assume any precedence order.
 
-Another way to eliminate the brackets would be to use prefix notation instaed of infix notation. In prefix notation we write $\mathord{\wedge}PQ$ instead of $(P\wedge Q)$, and similarly for all the other connective symbols. For the moment we will continue with the more familiar infix notation and brackets, but in the future we will switch to prefix notation for greater generality.
+Another way to eliminate the brackets would be to use prefix notation instead of infix notation. In prefix notation we write $\mathord{\wedge}PQ$ instead of $(P\wedge Q)$, and similarly for all the other connective symbols. For the moment we will continue with the more familiar infix notation and brackets, but in the future we will switch to prefix notation for greater generality.
 
 We now introduce the semantics of propositional logic, which is governed by truth tables. In the following, let $\alpha$ and $\beta$ be well-formed formulas.
 
@@ -154,7 +154,7 @@ The compactness theorem has many interesting applications, to give a taste of th
 
 **Corollary** Let $G$ be a combinatorial graph, finite or infinite. Suppose that every finite subgraph $G_0\subset G$ has a proper coloring with $n$ colors. Then $G$ has a proper coloring with $n$ colors.
 
-*Proof*: They key is that proper colorability can be encoded using well-formed formulas. For convenience we will use the propositional variable symbols $P_{a,i}$, where $a\in G$ and $i\in 1,\ldots,n$. We then let $\Sigma$ consist of the following axioms:
+*Proof*: The key is that proper colorability can be encoded using well-formed formulas. For convenience we will use the propositional variable symbols $P_{a,i}$, where $a\in G$ and $i\in 1,\ldots,n$. We then let $\Sigma$ consist of the following axioms:
 
 > * $P_{a,1}\vee\cdots\vee P_{a,n}$ for each $a\in G$ and each $i$
 > * $\neg(P_{a,i}\wedge P_{a,j})$ for each $a\in G$ and each $i,j$ such that $i\neq j$
@@ -162,7 +162,7 @@ The compactness theorem has many interesting applications, to give a taste of th
 
 The reader should verify that there exists a truth assignment $v$ that satisfies $\Sigma$ if and only if there exists a proper coloring $\chi$ with $n$ colors.
 
-We claim $\Sigma$ is finitely satisfiable. To see this let $\Sigma_0\subset\Sigma$ be a finite subset. Note that since $\Sigma_0$ is finite and each sentence is finite in length, there exists a finite susbest $G_0\subset G$ consisting just of the vertices of $G$ that appear in a subscript of a propositional symbol in $\Sigma_0$. By our hypothesis, there exists a proper coloring $\chi_0$ of $G_0$ with $n$ colors. Using the observation from the previous paragraph, this implies that $\Sigma_0$ is consistent.
+We claim $\Sigma$ is finitely satisfiable. To see this let $\Sigma_0\subset\Sigma$ be a finite subset. Note that since $\Sigma_0$ is finite and each sentence is finite in length, there exists a finite subset $G_0\subset G$ consisting just of the vertices of $G$ that appear in a subscript of a propositional symbol in $\Sigma_0$. By our hypothesis, there exists a proper coloring $\chi_0$ of $G_0$ with $n$ colors. Using the observation from the previous paragraph, this implies that $\Sigma_0$ is consistent.
 
 By the compactness theorem, we have that $\Sigma$ is consistent. Again, as we have seen, this implies there exists a proper coloring of $G$ with $n$ colors. $\blacksquare$
 
@@ -171,7 +171,7 @@ This corollary itself has several important consequences. Recall that a bipartit
 
 ### 2. More propositional logic, introductory set theory
 
-In the previous section we introduced the propositional compactness theorem, and we saw its power with some key applications. We are now ready to prove the compactsness theorem.
+In the previous section we introduced the propositional compactness theorem, and we saw its power with some key applications. We are now ready to prove the compactness theorem.
 
 For convenience, let's say that a set $\Sigma$ of well-formed formulas is *finitely consistent* if every finite subset of $\Sigma$ is consistent. We can restate the compactness theorem in these terms:
 
@@ -205,7 +205,7 @@ We should acknowledge that we have only proved the compactness theorem when ther
 
 #### Deductions, completeness
 
-The concept of $\Sigma\models\alpha$ is a kind of implication, that is, we understand it to mean that if the formulas in $\Sigma$ are taken as true, then $\alpha$ is true. But the "proof" of $\alpha$ is unenlightening: run through every prossible truth assignment $v$, check whether $v$ satisfies each of the well-formed formulas in $\Sigma$, and if so, check whether $v$ satisfies $\alpha$.
+The concept of $\Sigma\models\alpha$ is a kind of implication, that is, we understand it to mean that if the formulas in $\Sigma$ are taken as true, then $\alpha$ is true. But the "proof" of $\alpha$ is unenlightening: run through every possible truth assignment $v$, check whether $v$ satisfies each of the well-formed formulas in $\Sigma$, and if so, check whether $v$ satisfies $\alpha$.
 
 How can we show that $\Sigma$ implies $\alpha$ using logical reasoning? The answer is with a *deduction*, which is a sequence of steps, together with justification that each step follows from the previous ones. 
 
@@ -223,7 +223,7 @@ In other words, a deduction is a very simple kind of proof that the hypotheses $
 
 We remark that it is excessive to allow *all* tautologies to be included in part (b) of the definition. Those who study deductions typically include only tautologies from a selected list of approved templates. For example, you can imagine including $\neg(\neg\alpha)\leftrightarrow\alpha$, $(\alpha\wedge\beta)\rightarrow\alpha$, and so on. It is also possible to allow only a few tautologies in (b), and instead allow a wider variety of deductive rules in (c).
 
-Since studying propositional logic is not our primary goal, we will stick with the simple definition (a)–(c) above in order to showcase a few key results. We invite the interested reader to to look up other deductive systems such as natural deduction.
+Since studying propositional logic is not our primary goal, we will stick with the simple definition (a)–(c) above in order to showcase a few key results. We invite the interested reader to look up other deductive systems such as natural deduction.
 
 **Example** Let $\Sigma=\set{(\neg S)\vee R, R\rightarrow P, S}$ and let $\alpha=P$. We show that $\Sigma\vdash\alpha$ using the following deduction:
 
@@ -354,7 +354,7 @@ We invite the reader to give an example of a tree $T$ such that every level of $
 
 Konig's lemma makes a good example of an application of the compactness theorem, so we provide such a proof here. On the other hand, it's not hard to give a direct proof, and we invite the reader to do so.
 
-*Proof*: They key is that the existence of a branch can be encoded using well-formed formulas. For convenience we will use the propositional variable symbols $P_t$, where $t$ ranges over the elements of $T$. We then let $\Sigma$ consist of the following axioms:
+*Proof*: The key is that the existence of a branch can be encoded using well-formed formulas. For convenience we will use the propositional variable symbols $P_t$, where $t$ ranges over the elements of $T$. We then let $\Sigma$ consist of the following axioms:
 
 > * $P_{t_1^n}\vee\cdots\vee P_{t_k^n}$ where $t_1^n,\ldots,t_k^n$ is the list of elements of $T$ of level $n$, for each $n$;
 > * $\neg(P_{t_i^n}\wedge P_{t_j^n})$ where $t_1^n,\ldots,t_k^n$ is the list of elements of $T$ of level $n$, for each $n$ and each $i\neq j$;
@@ -908,7 +908,7 @@ We claim that for all sentences $\sigma$ we have $\sigma\in T^\ast$ if and only 
 
 First assume $\sigma$ is an atomic sentence $R\tau_1\cdots\tau_n$. Then the desired result follows from the definition of the relations of $\mathcal H$. (There is actually a subtle point that we must check $\tau^{\mathcal H}=[\tau]$ for all terms $\tau$. This is an induction on the construction of $\tau$ using the definition of $\mathcal H$ for the base case.)
 
-Next if $\sigma$ is of the form $\neg\alpha$, then the result follows from the inductive hypothesis for $\alpha$ and the completeness of $T^\ast$. Indeed, we have $\neg\alpha\in T^\ast$ iff $\alpha\notin T^\ast$ iff $\mathcal H\not\models\alpha$ iff $\mathcal H\models\neg\alpha$. Similarly if $\sigma$ is of the form $\alpha\wedge\beta$ then the result is immediate from the inductive hypothesis for $\alpha$ and $\beta$ and the completness of $T^\ast$. (Check this!)
+Next if $\sigma$ is of the form $\neg\alpha$, then the result follows from the inductive hypothesis for $\alpha$ and the completeness of $T^\ast$. Indeed, we have $\neg\alpha\in T^\ast$ iff $\alpha\notin T^\ast$ iff $\mathcal H\not\models\alpha$ iff $\mathcal H\models\neg\alpha$. Similarly if $\sigma$ is of the form $\alpha\wedge\beta$ then the result is immediate from the inductive hypothesis for $\alpha$ and $\beta$ and the completeness of $T^\ast$. (Check this!)
 
 Finally if $\sigma$ is of the form $\exists x\phi(x)$ then since $T^\ast$ has witnessing terms there is a term $\tau$ in the expanded language such that the sentence $\exists x\phi(x)\to\phi(\tau)$ is in $T^\ast$. Now:
 
@@ -978,7 +978,7 @@ In other words, while there is a first order theory that says "my models are lin
 
 We will say that a class $\mathcal C$ of structures is *axiomatisable* if there exists a first order theory $T$ such that the models of $T$ are precisely the elements of $\mathcal C$.
 
-In this termonology, the class of linear orders is axiomatisable, as is the class of groups, the class of equivalence relations, etc. But the last result says that the class of finite structures is not axiomatisable. We next present several further examples.
+In this terminology, the class of linear orders is axiomatisable, as is the class of groups, the class of equivalence relations, etc. But the last result says that the class of finite structures is not axiomatisable. We next present several further examples.
 
 Recall that a graph is *connected* if for any two vertices $x,y$, there exists a path from $x$ to $y$. That is, for any $x,y$ there is a sequence of vertics $x_1,\ldots,x_n$ such that $x\sim x_1\sim x_2\sim\cdots\sim x_n=y$.
 
@@ -1094,7 +1094,7 @@ A famous result called Morley's theorem states that a theory $T$ is $\kappa$-cat
 
 #### Introduction
 
-In Part II we said that most theories $T$ are incomplete, like the theory of linear orders and the theory of groups. In these examples the incompletness is a feature and not a bug, because in these examples we wish to study the diversity of models.
+In Part II we said that most theories $T$ are incomplete, like the theory of linear orders and the theory of groups. In these examples the incompleteness is a feature and not a bug, because in these examples we wish to study the diversity of models.
 
 On the other hand, when a theory is foundational, it may be desirable for it to be complete. Some important theories in mathematics that are complete include the laws of addition of natural numbers, the theory of "real closed" fields (like $\mathbb R$), and the theory of algebraically closed fields of characteristic zero (like $\mathbb C$). (We won't prove these results here).
 
@@ -1172,7 +1172,7 @@ Let us now work with the set model HF. Informally, we say that $A$ is *decidable
 
 For example, if $\phi(x)$ is a $\Delta_0$-formula, let $A=\set{a\in HF:A\models\phi(a)}$ be the set corresponding $\Delta_0$-definable subset. Then $A$ is very simple in the sense that there is a natural decision procedure to decide whether or not $a\in A$. One simply steps through the formula testing its conditions, and each time one encounters a bounded quantifier, one must initiate a finite search. Note that this wouldn't work for unbounded quantifiers, because a naive infinite search will never terminate.
 
-On the other hand, there are sets that are intuitively decidable but not $\Delta_0$-definable. For example, let $A$ be the set of even natural numbers. Then there is cleary a decision procedure for $A$: given $a$ first check whether $a\in\mathbb N$ (that is, $a$ is totally ordered by $\in$ and a transitive set). Then mark off elements in pairs until you have $0$ or $1$ elements left over. But $A$ is not $\Delta_0$-definable. To show this, note that if it were, then since $\mathbb N\subset HF$ is transitive, $A$ would be definable in $\mathbb N$ using only $\in$.
+On the other hand, there are sets that are intuitively decidable but not $\Delta_0$-definable. For example, let $A$ be the set of even natural numbers. Then there is clearly a decision procedure for $A$: given $a$ first check whether $a\in\mathbb N$ (that is, $a$ is totally ordered by $\in$ and a transitive set). Then mark off elements in pairs until you have $0$ or $1$ elements left over. But $A$ is not $\Delta_0$-definable. To show this, note that if it were, then since $\mathbb N\subset HF$ is transitive, $A$ would be definable in $\mathbb N$ using only $\in$.
 
 But this is impossible. We have seen using compactness that $\mathrm{Th}(\mathbb N)$ has a model $\mathcal N$ with "nonstandard" elements. In such a model, $A^{\mathcal N}$ still occupies "every other" standard and nonstandard element. But the model has an automorphism $f$ that shifts every non-standard element one unit to the right. Since $f(A^{\mathcal N})\neq A^{\mathcal N}$, we must have that $A^{\mathcal N}$ is not definable and finally that $A$ is not definable.
 
@@ -1214,7 +1214,7 @@ We close with the following useful properties of the class of decidable sets.
 
 *Proof*: It suffices to show that $\Delta_1$-definitions are closed under negation, conjunction, disjunction, and bounded quantification.
 
-Complementation is clear because $\Sigma_1$ and $\Pi_1$ are dual to one another. For disjuctions observe that $\exists x\alpha(x)\wedge\exists x\beta(x)$ is equivalent to $\exists x\exists y\alpha(x)\wedge\beta(y)$, and similarly for $\forall$. Yet another similar argument holds for conjuctions.
+Complementation is clear because $\Sigma_1$ and $\Pi_1$ are dual to one another. For disjunctions observe that $\exists x\alpha(x)\wedge\exists x\beta(x)$ is equivalent to $\exists x\exists y\alpha(x)\wedge\beta(y)$, and similarly for $\forall$. Yet another similar argument holds for conjunctions.
 
 For bounded quantification, we will show that $\Sigma_1$ is closed under bounded quantification. The argument for $\Pi_1$ is similar, and the fact for $\Delta_1$ follows. For this, first observe that $\exists x\in y\exists z\alpha$ is equivalent to $\exists z\exists x\in y\alpha$ which is clearly $\Sigma_1$. Next we claim that $\forall x\in y\exists z\alpha$ is equivalent to $\exists u\forall x\in y\exists z\in u\alpha$. The backward implication is trivial. For the forward implication we create a set $u$ which contains a witness $z_x$ for all possible $x\in y$. $\blacksquare$
 
@@ -1280,11 +1280,11 @@ Intuitively, we can think of $U$ as a $2$-dimensional set where the $\Sigma_1$-d
 
 To prove the theorem, we once again return to the diagonalization idea of Russell and Cantor.
 
-*Proof of Theorem*. Let $U$ be the universal $\Sigma_1$ set constructed in the Lemma. Let $D=\set{a\in HF:(a,a)\notin U}$. Then the definition of $D$ is clearly $\Pi_1$-definable, due to the negation and the $U$. On the other hand, due to its definition, $D$ cannot not appear as a column of $U$. Since all the $\Sigma_1$-definable sets appear as columns of $U$, we must conclude that $D$ is not $\Sigma_1$-definable.
+*Proof of Theorem*. Let $U$ be the universal $\Sigma_1$ set constructed in the Lemma. Let $D=\set{a\in HF:(a,a)\notin U}$. Then the definition of $D$ is clearly $\Pi_1$-definable, due to the negation and the $U$. On the other hand, due to its definition, $D$ cannot appear as a column of $U$. Since all the $\Sigma_1$-definable sets appear as columns of $U$, we must conclude that $D$ is not $\Sigma_1$-definable.
 
 Letting $A=HF\setminus D$, we have that $A$ is $\Sigma_1$-definable and not $\Pi_1$-definable. In particular, $A$ is $\Sigma_1$-definable but not $\Delta_1$-definable, as desired. $\blacksquare$
 
-While a universal set is usually the first place one would look for an example of an undecidable set, it is not very natural in the sense that it would not arise in practice. We next conclude this section with one of the most famous and naturally occuring examples of an undecidable set.
+While a universal set is usually the first place one would look for an example of an undecidable set, it is not very natural in the sense that it would not arise in practice. We next conclude this section with one of the most famous and naturally occurring examples of an undecidable set.
 
 In the following result, fix any model of computation you prefer, and fix some way of coding procedures in that model as elements of HF. For example if you like python programs, you can code the python tokens (if, for, etc) and other symbols (x, y, etc) as natural numbers, and code a python program as a tuple of natural numbers. For this discussion assume the program has no input or output, it simply runs until it reaches a halt command. Then some python programs reach a halt command, and others never reach a halt command and end up running forever. We let $H\subset HF$ consist of the set of codes for python programs that halt.
 
@@ -1304,7 +1304,7 @@ We have said that if $\phi$ is a well-formed formula we can view it as an elemen
 
 If $T$ is decidable, then $T^\vdash$ is $\Sigma_1$, because $\sigma\in T^\vdash$ iff there exists a code for a deduction from $T$ of $\sigma$. We invite the reader to carry out the details of this justification. However in general it is a question whether $T^\vdash$ is decidable.
 
-For example, ZFC is a decidable theory. Most of the axioms of ZFC are single sentences. The Separation and Replacement axioms are axiom schemes, which say that for any formula $\phi$ a certain sentence involving $\phi$ is true. Nevertheless these axiom schemes are templates that are easy to recognise. That is, given a sentence $\sigma$, we can imagine a simple procedure to decide whether $\sigma$ is an instance of the Separation or Replacement axiom or not.
+For example, ZFC is a decidable theory. Most of the axioms of ZFC are single sentences. The Separation and Replacement axioms are axiom schemes, which say that for any formula $\phi(x)$ a certain sentence $\sigma_\phi$ involving $\phi(x)$ is true. Nevertheless these axiom schemes are templates that are easy to recognise. That is, given a sentence $\sigma$, we can imagine a simple procedure to decide whether $\sigma$ is an instance of the Separation or Replacement axiom or not.
 
 But it is much more difficult to decide whether $\sigma$ is in $\mathrm{ZFC}^\vdash$ (that is, $\sigma$ is a *theorem* of ZFC), because this appears to require an unbounded search over all possible deductions. In fact, we will show that $\mathrm{ZFC}^\vdash$ is *undecidable*. Whether that's surprising to you or not depends on your point of view. ZFC is powerful enough to settle nearly all open problems in classical mathematics. Thus if $\mathrm{ZFC}^\vdash$ were decidable, that would mean humans and our automated theorem provers should be able to settle nearly all open problems in mathematics.
 
@@ -1320,7 +1320,7 @@ The proof of the first incompleteness theorem consists of two lemmas. The first 
 
 To begin with the first part, we first recall that every element $a\in HF$ is $\Delta_0$-definable. That is, for any $a\in HF$ there exists a $\Delta_0$-formula $\delta_a(x)$ such that $b=a$ iff $HF\models\delta_a(b)$. This may be proved by induction on the construction of $a$, and we invite the reader to carry out the details.
 
-Thus we can write formulas about elements of HF without needing to add constant symbols to our theory. The situation is similar to the that of arithmetic where we can write formulas about natural numbers by referring to $n$ as the $n$th least element of the structure.
+Thus we can write formulas about elements of HF without needing to add constant symbols to our theory. The situation is similar to that of arithmetic where we can write formulas about natural numbers by referring to $n$ as the $n^\textrm{th}$ least element of the structure.
 
 **Definition** Let $T$ be a theory as above.
 
@@ -1363,7 +1363,7 @@ We now continue to the second lemma.
 
 **Lemma** Let $T$ be a theory such that every $\Delta_1$-definable subset of HF is representable in $T$. Then $T^\vdash$ is undecidable.
 
-*Proof*: Assume towards a contradictoin that $T^\vdash$ is decidable. Consider the set:
+*Proof*: Assume towards a contradiction that $T^\vdash$ is decidable. Consider the set:
 
 $$U=\set{(p,a):p\text{ is a code for a formula }\phi\text{ and }T\vdash\phi(\langle a\rangle)}.$$
 
@@ -1373,7 +1373,7 @@ $$D=\set{p:(p,p)\notin U}$$
 
 Then due to its definition, $D$ cannot appear as a column of $U$. But  $D$ is also decidable, i.e., $D$ is $\Delta_1$-definable, and so it must appear as a column of $U$. This is a contradiction! $\blacksquare$
 
-The two lemmas together complete the proof of the first incompleteness theorem. The following is an immediate consequence of the first incopleteness theorem, and it helps explain the name of the theorem.
+The two lemmas together complete the proof of the first incompleteness theorem. The following is an immediate consequence of the first incompleteness theorem, and it helps explain the name of the theorem.
 
 **Corollary** Let $T$ be a consistent extension of CST, and assume $T$ is decidable. Then $T^\vdash$ is incomplete.
 
