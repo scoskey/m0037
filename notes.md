@@ -467,7 +467,7 @@ In order to continue defining number systems, it is necessary to define ordered 
 
 **Definition** The ordered pair $(a,b)$ is defined as the set $\{\{a\},\{a,b\}\}$.
 
-We invite the reader to verify that with this defintion, $(a,b)=(c,d)$ if and only if $a=c$ and $b=d$. This allows the construction of Cartesian products $A\times B$, binary relations, functions, powers $B^A$ and $B^n$, and $n$-ary relations, as we did in the previous section.
+We invite the reader to verify that with this definition, $(a,b)=(c,d)$ if and only if $a=c$ and $b=d$. This allows the construction of Cartesian products $A\times B$, binary relations, functions, powers $B^A$ and $B^n$, and $n$-ary relations, as we did in the previous section.
 
 So far we have constructed the set $\mathbb N$, but not the number system $\mathbb N$, because we still need to define its arithmetic operations $+$ and $\times$. We can think of $+$ as a function from $\mathbb N\times\mathbb N\to\mathbb N$, or alternatively, as the set of ordered triples $(m,n,s)\in\mathbb N^3$ where $s$ is the sum of $m$ and $n$. It is again possible to construct $+$ using the principle of recursion. For instance, we can say that if $(m,n,s)\in\mathord{+}$ then $(m\cup\{m\},n,s\cup\{s\})\in\mathord{+}$ and $(m,n\cup\{n\},s\cup\{s\})\in\mathord{+}$. This is elaborated in the exercises. Once $+$ has been constructed, it is possible to construct $\times$ by a simple recursion as well.
 
@@ -543,7 +543,7 @@ The key concepts that we still need are the *quantifiers* "for all" and "there e
 
 In this part we introduce and elaborate on first order logic, which is logic with boolean connectives and quantifiers. The term "first order" means the quantifiers range over elements of a given universe. We will not study "second order" logic, but in case you're curious it means the quantifiers may range over sets and functions as well.
 
-We will see that first order logic is powerful enough to express nearly all mathematical concepts. But it strikes a balance, because it is also simple enough that we can reason and prove thoerems about it.
+We will see that first order logic is powerful enough to express nearly all mathematical concepts. But it strikes a balance, because it is also simple enough that we can reason and prove theorems about it.
 
 ### 4. First order syntax, models
 
@@ -651,15 +651,15 @@ Note that the $0$-ary function symbols are called *constant symbols*, and the $0
 
 If $\mathcal L$ is a signature, $\alpha$ is an $\mathcal L$-sentence, and $\mathcal A$ is an $\mathcal L$-structure, we can decide whether $\alpha$ is true or false in $\mathcal A$. Thus structures play the same role in first order logic that truth assignments played in propositional logic. We will even use the same symbol $\mathcal A\models\alpha$ when $\alpha$ is true in $\mathcal A$.
 
-The formal definiton of $\models$ is somewhat involved, but it will work the way you might expect. For example, returning to the example sentence $\alpha$ defined by $(\forall x)x\geq0\rightarrow(\exists y)y\cdot y=x$, we will have that $(\mathbb R;+,\cdot,0,1)\models\alpha$ and $(\mathbb Q;+,\cdot,0,1)\not\models\alpha$.
+The formal definition of $\models$ is somewhat involved, but it will work the way you might expect. For example, returning to the example sentence $\alpha$ defined by $(\forall x)x\geq0\rightarrow(\exists y)y\cdot y=x$, we will have that $(\mathbb R;+,\cdot,0,1)\models\alpha$ and $(\mathbb Q;+,\cdot,0,1)\not\models\alpha$.
 
 ### 5. First order semantics, deductions
 
 In this section we will formally define the satisfaction relation $\mathcal A\models\sigma$ for an $\mathcal L$-structure $\mathcal A$ and a sentence $\sigma$. The definition will be done by induction on the subformulas of the sentence $\sigma$. Unfortunately the subformulas of $\sigma$ will not necessarily be sentences! So we will need to address $\mathcal A\models\phi$ in some way even when $\phi$ has free variables.
 
-To get an idea of how this should work, let $\mathcal A$ be the structure $(\mathbb N;+,\cdot,0,1)$ and let $\phi$ be the formula $x^2<10$. We shouldn't define $\mathcal A\models\phi$ to be true or false, because it should depend on the unknown and unquantified value of $x$. We instead define satisfcation with substitutions $\mathcal A\models\phi(a)$, for any $a\in A$. So for instance it should be true that $\mathcal A\models\phi(3)$, and $\mathcal A\not\models\phi(4)$.
+To get an idea of how this should work, let $\mathcal A$ be the structure $(\mathbb N;+,\cdot,0,1)$ and let $\phi$ be the formula $x^2<10$. We shouldn't define $\mathcal A\models\phi$ to be true or false, because it should depend on the unknown and unquantified value of $x$. We instead define satisfaction with substitutions $\mathcal A\models\phi(a)$, for any $a\in A$. So for instance it should be true that $\mathcal A\models\phi(3)$, and $\mathcal A\not\models\phi(4)$.
 
-To begin this formally, we first introduce notation for evaluating the terms with substitutions. If $\tau$ is a term whose variables are among $x_1,\ldots,x_n$, we will sometimes write $\tau$ as $\tau(x_1,\ldots,x_n)$. When the list of variables is clear, for brevity we may write $\tau$ as $\tau(\bar x)$. Here we are not adding brackets to our language, but instead using them informally to identify the names of the varialebs in $\tau$. If $\mathcal A$ is an $\mathcal L$-structure, a tuple of elements $(a_1,\ldots,a_n)\in A^n$ may be denoted $\bar a$.
+To begin this formally, we first introduce notation for evaluating the terms with substitutions. If $\tau$ is a term whose variables are among $x_1,\ldots,x_n$, we will sometimes write $\tau$ as $\tau(x_1,\ldots,x_n)$. When the list of variables is clear, for brevity we may write $\tau$ as $\tau(\bar x)$. Here we are not adding brackets to our language, but instead using them informally to identify the names of the variables in $\tau$. If $\mathcal A$ is an $\mathcal L$-structure, a tuple of elements $(a_1,\ldots,a_n)\in A^n$ may be denoted $\bar a$.
 
 **Definition** Let $\mathcal L$ be a signature of first order logic and $\mathcal A$ be an $\mathcal L$-structure. Let $\tau(\bar x)$ be a term and let $\bar a\in A^n$. Then:
 
@@ -781,7 +781,7 @@ In the following definition, we make syntactic analogs of the three semantic not
 
 * A sentence $\sigma$ is *syntactically valid* if $\emptyset\vdash\sigma$.
 * A theory $T$ *syntactically implies* a sentence $\sigma$ if $T\vdash\sigma$.
-* A theory $T$ is *syntactically consistent* if $T\nvdash\sigma\wedge\neg\sigma$. (Any tautological faleshood may be used here.)
+* A theory $T$ is *syntactically consistent* if $T\nvdash\sigma\wedge\neg\sigma$. (Any tautological falsehood may be used here.)
 
 We now give examples of deductions and some methods of finding deductions.
 
@@ -868,11 +868,11 @@ In order to make examples like this one work, we will have to use terms of an *e
 
 For example consider the structure $(\mathbb R;+,\cdot,<,0,1)$. If $\phi(x)$ is $(\forall y) xy=y+y$ then a witnessing term would be $1+1$. If $\phi(x)$ is $x\cdot x=1+1$ then there is no witnessing term so we will need to add one. The following is the next key to Henkin/Herbrand construction.
 
-**Lemma** If $T$ is a syntactically consistent theory, then there exists a syntactially consistent theory $T'$ in an expanded language such that $T\subset T'$ and $T'$ has witnessing terms.
+**Lemma** If $T$ is a syntactically consistent theory, then there exists a syntactically consistent theory $T'$ in an expanded language such that $T\subset T'$ and $T'$ has witnessing terms.
 
 *Proof*: We first show how to add a witnessing term for a single formula $\exists x\phi(x)$. To do this, we let $\mathcal L'=\mathcal L\cup\set{c}$, and let $T'=T\cup\set{\exists x\phi(x)\to\phi(c)}$.
 
-We claim that $T'$ is syntactically consitent. If it isn't, then there is a proof from $T'$ of a contradictory sentence $\alpha\wedge\neg\alpha$. By the proof-by-contradiction theorem, there is a proof from $T$ of $\neg(\exists x\phi(x)\to\phi(c))$. Using a tautology, there is a proof from $T$ of $\exists x\phi(x)$ and a proof from $T$ of $\neg\phi(c)$. By UG, there is a proof from $T$ of $\forall x\neg\phi(x)$. This is clearly a contradiction (quantifier duality), establishing the claim.
+We claim that $T'$ is syntactically consistent. If it isn't, then there is a proof from $T'$ of a contradictory sentence $\alpha\wedge\neg\alpha$. By the proof-by-contradiction theorem, there is a proof from $T$ of $\neg(\exists x\phi(x)\to\phi(c))$. Using a tautology, there is a proof from $T$ of $\exists x\phi(x)$ and a proof from $T$ of $\neg\phi(c)$. By UG, there is a proof from $T$ of $\forall x\neg\phi(x)$. This is clearly a contradiction (quantifier duality), establishing the claim.
 
 Now to add witnessing terms for all formulas, we inductively define $\mathcal L^{(n)},T^{(n)}$ as follows. First let $\mathcal L^{(0)}=\mathcal L$ and $T^{(0)}=T$. If $\mathcal L^{(n)},T^{(n)}$ have been defined, we let $\mathcal L^{(n+1)}$ include new constant symbols for each existential formula of $\mathcal L^{(n)}$, and let $T^{(n+1)}$ include corresponding sentences for each. Then by an argument similar to the above, each $T^{(n)}$ is syntactically consistent, and it follows that $T'=\bigcup T^{(n)}$ is syntactically consistent. Moreover with $T'$ we have "caught our tail" meaning that $T'$ has witnessing terms. $\blacksquare$
 
@@ -886,7 +886,7 @@ The problem in this example is that the theory $T$ doesn't say much about its te
 
 **Definition** A theory $T$ is *complete* if for every sentence $\sigma$ we have either $\sigma\in T$ or $\neg\sigma\in T$.
 
-A complete theory $T$ is maximal in the sense that if you add any more sentences to $T$ you will make it inconsisent.
+A complete theory $T$ is maximal in the sense that if you add any more sentences to $T$ you will make it inconsistent.
 
 The next result says that an incomplete theory can always be *extended* to a complete theory. This is done by making a bunch of arbitrary decisions about what sentences to add, in a process similar to the proof of the propositional compactness theorem.
 
@@ -980,7 +980,7 @@ We will say that a class $\mathcal C$ of structures is *axiomatisable* if there 
 
 In this terminology, the class of linear orders is axiomatisable, as is the class of groups, the class of equivalence relations, etc. But the last result says that the class of finite structures is not axiomatisable. We next present several further examples.
 
-Recall that a graph is *connected* if for any two vertices $x,y$, there exists a path from $x$ to $y$. That is, for any $x,y$ there is a sequence of vertics $x_1,\ldots,x_n$ such that $x\sim x_1\sim x_2\sim\cdots\sim x_n=y$.
+Recall that a graph is *connected* if for any two vertices $x,y$, there exists a path from $x$ to $y$. That is, for any $x,y$ there is a sequence of vertices $x_1,\ldots,x_n$ such that $x\sim x_1\sim x_2\sim\cdots\sim x_n=y$.
 
 **Corollary** The class of connected graphs is not axiomatisable.
 
@@ -1028,9 +1028,9 @@ Cardinal numbers $\kappa,\lambda$ may be added and multiplied: $\kappa+\lambda=\
 
 Returning to theories in logic, we have already that theories with arbitrarily large finite models have infinite models. It is natural to ask what infinite cardinalities could occur. The next result addresses this question with a simple answer: all of them.
 
-**Theorem** (Lowenheim–Skolem thoerem) Suppose $\mathcal L$ is a finite or countable signature, $T$ is an $\mathcal L$-theory, and $T$ has an infinite model. Then for any infinite cardinal $\kappa$, $T$ has a model of cardinality $\kappa$.
+**Theorem** (Lowenheim–Skolem theorem) Suppose $\mathcal L$ is a finite or countable signature, $T$ is an $\mathcal L$-theory, and $T$ has an infinite model. Then for any infinite cardinal $\kappa$, $T$ has a model of cardinality $\kappa$.
 
-*Proof*. Assume $T$ has an infinite model and let $\kappa$ be given. Expand the signature to include $\kappa$ many constant symbols $c_\alpha$ for $\alpha<\kappa$. Let $T'=T\cup\set{c_\alpha\neq c_\beta:\alpha\neq\beta}$. Then any finite subset $T_0\subset T'$ is consistent. Indeed, $T_0$ mentions just finitely many of the constant symbols $c_\alpha$, and we can intrepret them as arbitrary elements of the given model of $T$. It follows that $T'$ is consistent, and therefore by the compactness theorem $T'$ has a model. Clearly this model will have size at least $\kappa$.
+*Proof*. Assume $T$ has an infinite model and let $\kappa$ be given. Expand the signature to include $\kappa$ many constant symbols $c_\alpha$ for $\alpha<\kappa$. Let $T'=T\cup\set{c_\alpha\neq c_\beta:\alpha\neq\beta}$. Then any finite subset $T_0\subset T'$ is consistent. Indeed, $T_0$ mentions just finitely many of the constant symbols $c_\alpha$, and we can interpret them as arbitrary elements of the given model of $T$. It follows that $T'$ is consistent, and therefore by the compactness theorem $T'$ has a model. Clearly this model will have size at least $\kappa$.
 
 But we want it to have size exactly $\kappa$. Now that we know $T'$ is consistent, build its Henkin structure $\mathcal H$. With the constant terms $c_\alpha$, there will be exactly $\kappa$ many terms. Since the $c_\alpha$ will be in distinct equivalence classes, the structure has exactly $\kappa$ many elements. Thus $\mathcal H$ is a model of $T$ of cardinality $\kappa$. $\blacksquare$
 
@@ -1080,7 +1080,7 @@ Next we describe an example of a theory that is $\kappa$-categorical for some un
 
 The following result shows the connection between categorical and complete theories.
 
-**Thoerem** (Vaught test) Let $\mathcal L$ be a finite signature, and let $T$ be a consistent theory with no finite models. If $T$ is $\kappa$-categorical for some $\kappa$, then $T$ is complete.
+**Theorem** (Vaught test) Let $\mathcal L$ be a finite signature, and let $T$ be a consistent theory with no finite models. If $T$ is $\kappa$-categorical for some $\kappa$, then $T$ is complete.
 
 *Proof*: Suppose that $T$ is $\kappa$-categorical but not complete. Then there is a sentence $\sigma$ such that both $T\cup\lbrace\sigma\rbrace$ and $T\cup\lbrace\neg\sigma\rbrace$ are consistent. By the Lowenheim–Skolem theorem, there are models $\mathcal A,\mathcal B$ of $T\cup\lbrace\sigma\rbrace,T\cup\lbrace\neg\sigma\rbrace$ respectively, of cardinality $\kappa$. This contradicts that $T$ is $\kappa$-categorical. $\blacksquare$
 
@@ -1252,9 +1252,9 @@ More substantial examples of computable functions are usually defined by recursi
 
 For the present proof, we need only observe that the definition of $F$ from the previous paragraph is in fact a $\Sigma_1$ definition. Then, since any $\Sigma_1$ function is $\Delta_1$, we conclude that $F$ is computable. $\blacksquare$
 
-Similarly, there is a recursion theroem for functions of two variables. That is, we can show a function $F(m,n)$ is computable by defining it in terms of its earlier values $F(i,j)$ where $i\leq m$, $j\leq n$, and $(i,j)\neq(m,n)$. In particular it's possible to show the functions $+$ and $\times$ are computable.
+Similarly, there is a recursion theorem for functions of two variables. That is, we can show a function $F(m,n)$ is computable by defining it in terms of its earlier values $F(i,j)$ where $i\leq m$, $j\leq n$, and $(i,j)\neq(m,n)$. In particular it's possible to show the functions $+$ and $\times$ are computable.
 
-There is also a recursion theorem along $\in$. Here we can show a function $F:HF\to HF$ is computable by defining $F(x)$ in terms of $F(y)$ for $y\in x$. For example the *rank function* on HF definde by $\mathrm{rk}(x)=\max_{y\in x}\mathrm{rk}(y)+1$ is a computable function.
+There is also a recursion theorem along $\in$. Here we can show a function $F:HF\to HF$ is computable by defining $F(x)$ in terms of $F(y)$ for $y\in x$. For example the *rank function* on HF defined by $\mathrm{rk}(x)=\max_{y\in x}\mathrm{rk}(y)+1$ is a computable function.
 
 Lastly, there is a version of the recursion theorem along well-formed formulas. Here we regard well-formed formulas as elements of HF. To do this we can fix numerical codes for every logical symbol and for any finite signature $\mathcal L$. We code an expression by an ordered tuple of codes for symbols.
 
@@ -1290,9 +1290,9 @@ In the following result, fix any model of computation you prefer, and fix some w
 
 **Theorem** The set $H$ of codes for halting programs is undecidable.
 
-*Proof*: Let $A\subset HF$ be a set which is $\Sigma_1$-definable but not $\Delta_1$-definable. Let $\phi$ be a $\Delta_0$-formula such that $a\in A$ iff $\exists y\phi(a,y)$. For each $a$ let $h_a$ be a code for the program which searches through all possible $b\in HF$ until it finds one such that $HF\models\phi(a,b)$. Then the function $a\mapsto h_a$ is computable, since we can write general such program $h_z$, and given any $a$, subsitute $a$ for $z$ in the program code. Now we have $a\in A$ iff $h_a\in H$. Thus if $H$ were $\Delta_1$ then so would $A$ be $\Delta_1$, a contradicton. $\blacksquare$
+*Proof*: Let $A\subset HF$ be a set which is $\Sigma_1$-definable but not $\Delta_1$-definable. Let $\phi$ be a $\Delta_0$-formula such that $a\in A$ iff $\exists y\phi(a,y)$. For each $a$ let $h_a$ be a code for the program which searches through all possible $b\in HF$ until it finds one such that $HF\models\phi(a,b)$. Then the function $a\mapsto h_a$ is computable, since we can write general such program $h_z$, and given any $a$, substitute $a$ for $z$ in the program code. Now we have $a\in A$ iff $h_a\in H$. Thus if $H$ were $\Delta_1$ then so would $A$ be $\Delta_1$, a contradiction. $\blacksquare$
 
-In this proof, we defined a function $r\colon HF\to HF$ with the property that $a\in A\iff r(a)\in H$. Such a funcion is called a *reduction* from $A$ to $H$. When there exists a computable reduction from $A$ to $B$ we sometimes write $A\leq B$ because it says in some sense that the complexity of $A$ is bounded above by the complexity of $B$. In general, if one wishes to prove that a given set $B$ is undecidable, the most common technique is to find a computable reduction function from some known undecidable set $A$ to $B$.
+In this proof, we defined a function $r\colon HF\to HF$ with the property that $a\in A\iff r(a)\in H$. Such a function is called a *reduction* from $A$ to $H$. When there exists a computable reduction from $A$ to $B$ we sometimes write $A\leq B$ because it says in some sense that the complexity of $A$ is bounded above by the complexity of $B$. In general, if one wishes to prove that a given set $B$ is undecidable, the most common technique is to find a computable reduction function from some known undecidable set $A$ to $B$.
 
 ### 10. Decidability in logic and incompleteness
 
