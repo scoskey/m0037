@@ -1286,11 +1286,11 @@ Letting $A=HF\setminus D$, we have that $A$ is $\Sigma_1$-definable and not $\Pi
 
 While a universal set is usually the first place one would look for an example of an undecidable set, it is not very natural in the sense that it would not arise in practice. We next conclude this section with one of the most famous and naturally occurring examples of an undecidable set.
 
-In the following result, fix any model of computation you prefer, and fix some way of coding procedures in that model as elements of HF. For example if you like python programs, you can code the python tokens (if, for, etc) and other symbols (x, y, etc) as natural numbers, and code a python program as a tuple of natural numbers. For this discussion assume the program has no input or output, it simply runs until it reaches a halt command. Then some python programs reach a halt command, and others never reach a halt command and end up running forever. We let $H\subset HF$ consist of the set of codes for python programs that halt.
+In the following result, fix any model of computation you prefer, and fix some way of coding procedures in that model as elements of HF. For example if you like python programs, you can code the python tokens (if, then, for, etc) and other symbols (x, y, etc) as natural numbers, and code a python program as a tuple of natural numbers. For this discussion assume the program has no inputs or outputs, it simply runs its instructions until it reaches a halt command. Some python programs reach a halt command, while other progrms never reach a halt command and end up running forever. We let $H\subset HF$ consist of the set of codes for python programs that halt.
 
 **Theorem** The set $H$ of codes for halting programs is undecidable.
 
-*Proof*: Let $A\subset HF$ be a set which is $\Sigma_1$-definable but not $\Delta_1$-definable. Let $\phi$ be a $\Delta_0$-formula such that $a\in A$ iff $\exists y\phi(a,y)$. For each $a$ let $h_a$ be a code for the program which searches through all possible $b\in HF$ until it finds one such that $HF\models\phi(a,b)$. Then the function $a\mapsto h_a$ is computable, since we can write general such program $h_z$, and given any $a$, substitute $a$ for $z$ in the program code. Now we have $a\in A$ iff $h_a\in H$. Thus if $H$ were $\Delta_1$ then so would $A$ be $\Delta_1$, a contradiction. $\blacksquare$
+*Proof*: Let $A\subset HF$ be a set which is $\Sigma_1$-definable but not $\Delta_1$-definable. Let $\phi$ be a $\Delta_0$-formula such that $a\in A$ iff $\exists y\phi(a,y)$. For each $a$ let $h_a$ be a code for the program which searches through all possible $b\in HF$ until it finds one such that $HF\models\phi(a,b)$. Then the function $a\mapsto h_a$ is computable (for example we can write general such program $h_z$, and given any $a$, substitute $a$ for $z$ in the program code). Now we have $a\in A$ iff $h_a\in H$. Thus if $H$ were $\Delta_1$, then $A$ would be $\Delta_1$ too, a contradiction. $\blacksquare$
 
 In this proof, we defined a function $r\colon HF\to HF$ with the property that $a\in A\iff r(a)\in H$. Such a function is called a *reduction* from $A$ to $H$. When there exists a computable reduction from $A$ to $B$ we sometimes write $A\leq B$ because it says in some sense that the complexity of $A$ is bounded above by the complexity of $B$. In general, if one wishes to prove that a given set $B$ is undecidable, the most common technique is to find a computable reduction function from some known undecidable set $A$ to $B$.
 
@@ -1397,11 +1397,11 @@ The key to the proof of the second incompleteness theorem is once again a diagon
 
 **Lemma** There exists a "diagonal" sentence $\gamma$ which is equivalent to the assertion, "there does not exist a deduction from $T$ of $\gamma$".
 
-That is, $\gamma$ says in a self-referential way, "this sentence is not provable". It is similar the so-called liar paradox sentence, "this sentence is false", but with truth replaced by provability. Truth is usually not definable, but provability is definable using deductions.
+That is, $\gamma$ says in a self-referential way, "this sentence is not provable". It is similar the sentence from the liar paradox, which says "this sentence is false". But here, truth is replaced by deductive provability.
 
-*Proof sketch of lemma*: We will be a little bit informal here, but give the general idea. Let $\sigma(p,x)$ be a formula which says "$p$ is a code for a formula $\phi$, and there exists a deduction from $T$ of $\phi(x)$."
+*Proof sketch of lemma*: We will be a little bit informal here, but give the general idea. We first claim there is a formula $\sigma(p,x)$ which is equivaent to: $p$ is a code for a formula $\phi(x)$, and there exists a deduction from $T$ of $\phi(\langle x\rangle)$. This is possible because the coding of formulas, the coding of deductions, and $T$ itself are all definable.
 
-Let $\psi(x)$ be the formula $\neg\sigma(x,x)$, so like in the diagonal arguments, $\psi$ does not appear as a "vertical section" of $\sigma$. Then we have:
+Now let $\psi(x)$ be the formula $\neg\sigma(x,x)$. Then we have:
 
 $$\begin{aligned}
   \psi(\langle\psi\rangle)
@@ -1411,9 +1411,13 @@ $$\begin{aligned}
 
 Letting $\gamma$ be $\psi(\langle\psi\rangle)$, we have $\gamma$ satisfies the desired property. $\blacksquare$
 
+Observe the proof is like our previous diagonal arguments. This time, $\psi(x)$ does not appear as a "vertical section" of $\sigma(p,x)$.
+
 *Proof of Theorem* Assume towards a contradiction that $T\vdash\mathrm{con}_T$. Let $\gamma$ be the diagonal sentence from the lemma.
 
-We first claim that the following conditional statement is true: If $T$ is consistent, then $T\nvdash\gamma$. (That is, $\gamma$ is correct about itself!) We work with its contrapositive: If $T\vdash\gamma$, then $T$ is inconsistent. Suppose $T\vdash\gamma$, that is, there exists a deduction from $T$ of $\gamma$. Then this fact can be formalised in CST, in other words, we can formulate the statement in logic that the deduction exists and is correct, and CST is strong enough to prove this statement. Therefore $CST\vdash$ "there exists a deduction from $T$ of $\gamma$". But this means precisely that $CST\vdash\neg\gamma$. Since $T$ extends CST, we conclude that $T$ is inconsistent, as desired.
+We first claim that the following conditional statement is true: If $T$ is consistent, then $T\nvdash\gamma$. (That is, $\gamma$ is correct about itself!) Working by contrapositive, we wish to show: If $T\vdash\gamma$, then $T$ is inconsistent.
+
+So suppose there exists a deduction from $T$ of $\gamma$. Then this fact can be formalised in CST, in other words, we can formulate the statement in logic that the deduction exists and is correct, and CST is strong enough to prove this statement. Therefore $CST\vdash$ "there exists a deduction from $T$ of $\gamma$". But this means precisely that $CST\vdash\neg\gamma$. Since $T$ extends CST, we conclude that $T$ is inconsistent, as desired.
 
 Now the entire conditional from the previous paragraph (if $T$ is consistent, then $T\nvdash\gamma$) can be formalised in CST. That is, we can write a first order sentence which asserts this, and CST is strong enough to prove it. Thus $CST\vdash\mathrm{con}_T\rightarrow$ "there does not exist a deduction from $T$ of $\gamma$". This says precisely that $CST\vdash\mathrm{con}_T\rightarrow\gamma$.
 
